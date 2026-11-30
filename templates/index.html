@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183b32">
+  <title>Mercado da Vila | Caixa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Mercado da Vila, inicio">
+      <span class="brand-mark" aria-hidden="true">MV</span>
+      <span><strong>Mercado da Vila</strong><small>CAIXA CENTRAL</small></span>
+    </a>
+    <div class="topbar-meta"><span class="status-dot"></span><span id="shift-status">Expediente aberto</span></div>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro-band">
+      <div class="intro-copy">
+        <p class="eyebrow">OPERACAO DE LOJA <span> / </span> <span id="day-label">DIA 01</span></p>
+        <h1>Bom dia,<br><em>caixa aberto.</em></h1>
+        <div class="action-row">
+          <button class="button button-primary" id="simulate-button" type="button">
+            <span class="button-icon" aria-hidden="true">＋</span> Simular dia
+          </button>
+          <button class="button button-outline" id="close-button" type="button">Encerrar expediente</button>
+          <button class="button button-quiet" id="reset-button" type="button" hidden>Reabrir caixa</button>
+        </div>
+        <p class="notice" id="notice" role="status" aria-live="polite"></p>
+      </div>
+      <div class="produce-photo" role="img" aria-label="Bancas de frutas e vegetais frescos">
+        <span class="photo-tag">FRESCO TODO DIA</span>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="Resumo do expediente">
+      <div class="metric"><span class="metric-label">Dias trabalhados</span><strong id="metric-days">0</strong><span class="metric-note">neste expediente</span></div>
+      <div class="metric"><span class="metric-label">Clientes atendidos</span><strong id="metric-customers">0</strong><span class="metric-note">no ultimo dia</span></div>
+      <div class="metric"><span class="metric-label">Pagamentos aprovados</span><strong id="metric-approved">0</strong><span class="metric-note">no ultimo dia</span></div>
+      <div class="metric metric-revenue"><span class="metric-label">Receita acumulada</span><strong id="metric-revenue">R$ 0,00</strong><span class="metric-note">pagamentos recebidos</span></div>
+    </section>
+
+    <section class="ledger-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">MOVIMENTO DO CAIXA</p><h2>Atendimentos recentes</h2></div>
+        <span class="result-count" id="result-count">AGUARDANDO TURNO</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Cliente</th><th>Cesta</th><th>Total</th><th>Dinheiro</th><th>Pagamento</th></tr></thead>
+          <tbody id="customer-rows">
+            <tr class="empty-row"><td colspan="5"><span class="empty-mark">—</span>Nenhum atendimento registrado ainda.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ledger-footer"><span id="day-revenue-label">Receita do ultimo dia</span><strong id="day-revenue">R$ 0,00</strong></div>
+    </section>
+    <footer class="page-footer"><span>MERCADO DA VILA</span><span>SIMULADOR DE CAIXA</span></footer>
+  </main>
+  <script id="initial-state" type="application/json">{{ estado|tojson }}</script>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>

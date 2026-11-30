@@ -26,14 +26,15 @@ typedef struct Elemento{
 typedef struct Fila{
     Elemento* inicio;
     Elemento* fim;
+    int receita;
 } Fila;
 
 
 
 void somar_carrinho(Cliente *cliente);
 void gerar_dinheiro(Cliente *cliente);
-int pagar_conta(Cliente *cliente);
-
+int pagar_conta(Cliente *cliente, Fila* fi);
+void adicionar_comida(Cliente *cliente);
 
 Fila* criar_fila();
 int inserir_na_fila(Fila* fi, Cliente cliente);
