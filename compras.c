@@ -35,7 +35,7 @@ void gerar_dinheiro(Cliente *cliente){
     return;
 }
 
-int pagar_conta(Cliente *cliente){
+int pagar_conta(Cliente *cliente, Fila* fi){
     int conta_corrente = 0;
     for(int i=0; i<5;i++){
         conta_corrente += cliente->nota[i];
@@ -46,6 +46,7 @@ int pagar_conta(Cliente *cliente){
     }
     else{
         conta_corrente -= cliente->carrinho.valor;
+        fi->receita += cliente->carrinho.valor;
         return 1;
     }
 }
@@ -55,43 +56,67 @@ void adicionar_comida(Cliente *cliente){
     char produto;
     
     do{
-        int quantidade, valor;
+        int quantidade, valor = 0;
         printf("\n\nAdicionar produto ao carrinho: ");
-        printf("[B]anana");
-        printf("[L]eite");
-        printf("[A]rroz");
-        printf("[F]eijao");
-        scanf("\n%c",produto);
-
-        printf("\nQuantidade de %c: ", &produto);
-        scanf("%i", &quantidade);
+        printf("\n[B]anana");
+        printf("\n[L]eite");
+        printf("\n[A]rroz");
+        printf("\n[F]eijao\n");
+        scanf(" %c",&produto);
 
         switch(produto){
             case 'b':
             case 'B':
                 valor = VALOR_BANANA;
+                printf("\nQuantidade de banana: ");
+                scanf("%d", &quantidade);
+                if(quantidade<0){
+                    printf("Quantidade não pode ser negativa!");
+                    continue;
+                }
                 cliente->carrinho.banana += quantidade;
                 break;
             case 'l':
             case 'L':
                 valor = VALOR_LEITE;
+                printf("\nQuantidade de leite: ");
+                scanf("%d", &quantidade);
+                if(quantidade<0){
+                    printf("Quantidade não pode ser negativa!");
+                    continue;
+                }
                 cliente->carrinho.leite += quantidade;
                 break;
             case 'A':
             case 'a':
                 valor = VALOR_ARROZ;
+                printf("\nQuantidade de arroz: ");
+                scanf("%d", &quantidade);
+                if(quantidade<0){
+                    printf("Quantidade não pode ser negativa!");
+                    continue;
+                }
                 cliente->carrinho.arroz += quantidade;
                 break;
             case 'F':
             case 'f':
                 valor = VALOR_FEIJAO;
-                cliente->carrinho.feijao = quantidade;
+                printf("\nQuantidade de feijão: ");
+                scanf("%d", &quantidade);
+                if(quantidade<0){
+                    printf("Quantidade não pode ser negativa!");
+                    continue;
+                }
+                cliente->carrinho.feijao += quantidade;
                 break;
+            default:
+                printf("\nOpção inválida");
+                continue;;
         }
         cliente->carrinho.valor += quantidade * valor;
 
         printf("\n\nDeseja continuar adicionando produtos? [Y/N]");
-        scanf("%c", &escolha);
+        scanf(" %c", &escolha);
     }while(escolha == 'Y'|| escolha == 'y');
     
     return;
@@ -106,7 +131,7 @@ Fila * criar_fila(){
     }
     fi->fim = NULL;
     fi->inicio = NULL;
-
+    fi->receita = 0;
     return fi;
 }
 
@@ -180,7 +205,7 @@ int simular_atendimento(Fila* fi){
         somar_carrinho(&cliente_atendendo->cliente);
         printf("Total da compra: R$ %i\n", cliente_atendendo->cliente.carrinho.valor);
         gerar_dinheiro(&cliente_atendendo->cliente);
-        if(pagar_conta(&cliente_atendendo->cliente)){
+        if(pagar_conta(&cliente_atendendo->cliente, fi)){
             printf("\n[OK] Pagamento aprovado. Obrigado, cliente %i!\n",
                    cliente_atendendo->cliente.id);
         }
@@ -227,7 +252,8 @@ void simular_dia(Fila* fi){
     if(simular_atendimento(fi)){
         printf("\n\n========================================\n"
                "   Atendimento concluido. Bom trabalho!\n"
-               "========================================\n");
+               "Receita até agora: %d\n"
+               "========================================\n", fi->receita);
         return;
     }
 
